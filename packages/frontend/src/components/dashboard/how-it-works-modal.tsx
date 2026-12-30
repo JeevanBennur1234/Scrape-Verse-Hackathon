@@ -40,7 +40,7 @@ export function HowItWorksModal({ isOpen, onClose }: { isOpen: boolean; onClose:
                   <span>1. Scraper Studio Ingestion</span>
                 </div>
                 <p className="text-xs">
-                  We use Bright Data Scraper Studio's custom scrapers. Scrapers are created with simple natural language instructions to scrape public non-government directories like <em>CommodityOnline</em>.
+                  We use Bright Data Scraper Studio's custom scrapers. Scrapers are created with simple natural language instructions to scrape live market boards like <em>Mumbai APMC Bajarbhav</em>.
                 </p>
               </div>
 

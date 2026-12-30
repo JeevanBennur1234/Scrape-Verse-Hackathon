@@ -26,7 +26,7 @@ const DEMO_INCIDENT: IncidentRow = {
 
 export function IncidentTimeline({ incidents }: { incidents: IncidentRow[] }) {
   const displayIncidents = useMemo(() => {
-    return [DEMO_INCIDENT, ...incidents];
+    return incidents.length > 0 ? incidents : [DEMO_INCIDENT];
   }, [incidents]);
 
   return (

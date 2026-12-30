@@ -81,7 +81,7 @@ app.get('/health', async () => ({
 logRegistryState()
 await ensureAllCollectorRows()
 await seedProductionDataIfEmpty()
-await refreshExistingDataTimestamps()
+if (process.env.DEMO_SHIFT_TIMESTAMPS === 'true') { await refreshExistingDataTimestamps() }
 startWatchdog()
 
 const port = Number(process.env.PORT ?? 3000)

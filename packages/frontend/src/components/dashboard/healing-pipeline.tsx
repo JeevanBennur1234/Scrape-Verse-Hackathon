@@ -1,10 +1,35 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useSSE } from "@/hooks/use-sse";
+import { apiFetch } from "@/lib/api";
 import { ShieldAlert, Cpu, CheckCircle2, AlertTriangle, Activity, ArrowRight, ArrowDown } from "lucide-react";
 
 type Stage = "ingest" | "anomaly" | "heal" | "verify" | "recovered" | "escalated";
 
-export function HealingPipeline() {
+type Props = {
+  watchdogEnabled?: boolean;
+};
+
+export function HealingPipeline({ watchdogEnabled: watchdogEnabledProp }: Props = {}) {
+  const [watchdogEnabled, setWatchdogEnabled] = useState<boolean>(watchdogEnabledProp ?? true);
+
+  useEffect(() => {
+    if (typeof watchdogEnabledProp === "boolean") {
+      setWatchdogEnabled(watchdogEnabledProp);
+      return;
+    }
+    apiFetch('/api/health')
+      .then((res) => res.json())
+      .then((data: unknown) => {
+        if (data && typeof data === 'object' && 'watchdogEnabled' in data) {
+          const enabled = (data as Record<string, unknown>).watchdogEnabled;
+          if (typeof enabled === 'boolean') {
+            setWatchdogEnabled(enabled);
+          }
+        }
+      })
+      .catch(() => {});
+  }, [watchdogEnabledProp]);
+
   const { events } = useSSE({
     filter: (type) =>
       type.startsWith("heal.") ||
@@ -98,7 +123,11 @@ export function HealingPipeline() {
           <p className="text-xs text-muted-foreground mt-0.5">Bright Data AI resilience loop in action</p>
         </div>
         <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
-          {activeStage === "ingest" ? "Healthy (Monitoring)" : "Self-Healing Loop Active"}
+          {!watchdogEnabled
+            ? "Watchdog Suspended"
+            : activeStage === "ingest"
+              ? "Healthy (Monitoring)"
+              : "Self-Healing Loop Active"}
         </span>
       </div>
 

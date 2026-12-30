@@ -145,7 +145,7 @@ export function HealingTerminal() {
   });
   const traces = useMemo(() => {
     const liveTraces = tracesFrom(events);
-    return [...liveTraces, ...DEMO_TRACES];
+    return liveTraces.length > 0 ? liveTraces : DEMO_TRACES;
   }, [events]);
 
   return (

@@ -11,9 +11,9 @@ export interface MandiCollectorConfig {
 export const MANDI_COLLECTORS = {
   mumbai_apmc: {
     collectorId: 'c_mt364sxr1jxad1qpuy',
-    name: 'Mumbai Market (CommodityOnline)',
+    name: 'Mumbai APMC Bajarbhav',
     state: 'Maharashtra',
-    sourceUrl: 'https://www.commodityonline.com/mandi-prices/maharashtra/mumbai',
+    sourceUrl: 'https://apmcmumbai.org/bajarbhav/daily-bajarbhav-dates/veg',
     rawFields: [
       'commodity',
       'market',
@@ -21,6 +21,7 @@ export const MANDI_COLLECTORS = {
       'max_price',
       'modal_price',
       'report_date',
+      'arrival_qty',
     ],
   },
 } satisfies Record<string, MandiCollectorConfig>
